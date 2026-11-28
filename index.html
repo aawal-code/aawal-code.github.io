@@ -12,10 +12,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
-  <noscript><style>.reveal{opacity:1 !important;transform:none !important}.marquee-track{animation:none !important}</style></noscript>
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <noscript><style>.agent{display:none !important}html.agent-on body{overflow:auto !important}.reveal{opacity:1 !important;transform:none !important}.marquee-track{animation:none !important}</style></noscript>
+  <script>try{if(!sessionStorage.getItem("agentBuilt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("agent-on")}catch(e){}</script>
 </head>
 <body>
+  <div class="agent" id="agent" aria-hidden="true">
+    <div class="agent-win">
+      <div class="agent-bar mono"><i></i><i></i><i></i><span>agent@aawal ~ build</span><button type="button" id="agentSkip" data-hover>skip</button></div>
+      <pre class="agent-log mono" id="agentLog"></pre>
+      <div class="agent-prog"><b id="agentBar"></b></div>
+    </div>
+  </div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
@@ -149,9 +157,9 @@
     <!-- ============ WORK ============ -->
     <section class="section" id="work">
       <h2 class="section-title reveal"><span class="mono section-num">// 01</span><span data-i18n="work.title">Selected work</span></h2>
-      <div class="work-grid">
-
-        <a class="work-card reveal" href="https://digi-sail.com" target="_blank" rel="noopener" data-hover>
+      <div class="cyl reveal" id="cyl" role="group" aria-roledescription="carousel" aria-label="Selected work">
+        <div class="cyl-stage"><div class="cyl-ring" id="cylRing">
+        <a class="work-card cyl-face" href="https://digi-sail.com" target="_blank" rel="noopener" data-hover>
           <div class="work-top">
             <span class="work-tag mono" data-i18n="work.live">Live</span>
             <span class="work-arrow" aria-hidden="true">&#8599;</span>
@@ -164,8 +172,7 @@
             <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
           </ul>
         </a>
-
-        <div class="work-card reveal" data-hover>
+        <div class="work-card cyl-face" data-hover>
           <div class="work-top">
             <span class="work-tag mono">Full-Stack</span>
           </div>
@@ -177,8 +184,7 @@
             <li>React.js</li><li>TypeScript</li><li>PHP</li><li>OOP</li>
           </ul>
         </div>
-
-        <div class="work-card reveal" data-hover>
+        <div class="work-card cyl-face" data-hover>
           <div class="work-top">
             <span class="work-tag mono">Mobile</span>
           </div>
@@ -190,7 +196,22 @@
             <li>React Native</li><li>JavaScript</li><li>Mobile UX</li>
           </ul>
         </div>
-
+        <a class="work-card cyl-face cyl-proj" href="https://aawal-code.github.io/chanceclub/" target="_blank" rel="noopener" data-hover>
+          <img src="assets/projects/chanceclub-home.png" alt="" loading="lazy" />
+          <div class="work-top"><span class="work-tag mono">Project</span><span class="work-arrow" aria-hidden="true">&#8599;</span></div>
+          <h3>ChanceClub</h3>
+        </a>
+        <a class="work-card cyl-face cyl-proj" href="https://github.com/aawal-code/aawal-code.github.io" target="_blank" rel="noopener" data-hover>
+          <img src="assets/projects/portfolio-home.png" alt="" loading="lazy" />
+          <div class="work-top"><span class="work-tag mono">Project</span><span class="work-arrow" aria-hidden="true">&#8599;</span></div>
+          <h3>This portfolio</h3>
+        </a>
+        </div></div>
+        <div class="proj-ctrl cyl-ctrl">
+          <button class="proj-arrow" type="button" id="cylPrev" aria-label="Previous"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p class="proj-count mono" aria-hidden="true">drag to spin</p>
+          <button class="proj-arrow" type="button" id="cylNext" aria-label="Next"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -396,5 +417,7 @@
   <script src="js/main.js?v=5"></script>
   <script src="js/carousel.js?v=5"></script>
   <script src="js/lang.js?v=5"></script>
+  <script src="js/cylinder.js?v=2"></script>
+  <script src="js/agent.js?v=1"></script>
 </body>
 </html>
