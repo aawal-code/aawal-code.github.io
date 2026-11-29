@@ -1,16 +1,12 @@
-<div align="center">
-  <img src="assets/banner.png" alt="Abdulaziz Awal — Junior Software Developer & Graphic Designer" width="100%" />
-</div>
+<p align="center"><img src="assets/banner.png" alt="Abdulaziz Awal, Junior Software Developer and Graphic Designer" width="100%"></p>
 
-<br />
-
-<div align="center">
-
-  [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-2fd97f?style=flat-square&logo=github)](https://aawal-code.github.io)
-  [![Built with](https://img.shields.io/badge/built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20vanilla%20JS-063020?style=flat-square)](https://aawal-code.github.io)
-  [![No frameworks](https://img.shields.io/badge/frameworks-none-0e5c3c?style=flat-square)](https://aawal-code.github.io)
-
-</div>
+<p align="center">
+<a href="https://aawal-code.github.io"><img src="https://img.shields.io/badge/Live-aawal--code.github.io-2fd97f?style=for-the-badge&labelColor=0a0e12" alt="Live"></a>
+<img src="https://img.shields.io/badge/HTML-CSS-E34F26?style=for-the-badge&logo=html5&logoColor=white&labelColor=0a0e12" alt="HTML and CSS">
+<img src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black&labelColor=0a0e12" alt="JavaScript">
+<img src="https://img.shields.io/badge/languages-EN_%C2%B7_AR_%C2%B7_DE-4da3ff?style=for-the-badge&labelColor=0a0e12" alt="Languages">
+<img src="https://img.shields.io/badge/frameworks-none-0e5c3c?style=for-the-badge&labelColor=0a0e12" alt="No frameworks">
+</p>
 
 # aawal-code.github.io
 
@@ -18,9 +14,7 @@ The portfolio of Abdulaziz Awal, and this repo is the site itself. One hand-code
 
 **Live: [aawal-code.github.io](https://aawal-code.github.io)**
 
-<div align="center">
-  <img src="assets/projects/portfolio-home.png" alt="Portfolio home" width="860" />
-</div>
+<p align="center"><img src="assets/projects/portfolio-home.png" alt="Portfolio home" width="100%"></p>
 
 ## Highlights
 
@@ -56,6 +50,23 @@ The portfolio of Abdulaziz Awal, and this repo is the site itself. One hand-code
 ## Auto-refreshing screenshots
 
 `scripts/refresh-shots.sh` fetches each project's live landing page and hashes its HTML plus every local JS and CSS file it loads. If the hash differs from the one in `assets/projects/shots.json`, it takes a fresh 1440x810 headless Chrome screenshot, replaces `assets/projects/<name>-home.png` and records the new hash. The `project-shots` workflow runs it every 30 minutes (and on `workflow_dispatch` or a `project-updated` dispatch) and commits only when something changed. So when a project's landing page changes, its card here updates by itself.
+
+```mermaid
+flowchart LR
+  P["Zorp / ChanceClub<br/>landing pages (live)"] -->|"every 30 min"| A["project-shots workflow"]
+  A --> H{"hash of HTML + local JS/CSS<br/>differs from shots.json?"}
+  H -- "no" --> N["nothing to commit"]
+  H -- "yes" --> C["headless Chrome<br/>1440x810 screenshot"]
+  C --> G["commit assets/projects/*.png"]
+  G --> S["Projects cylinder shows the new shot"]
+```
+
+```mermaid
+flowchart LR
+  E["index.html<br/>English source of truth"] --> B["build/i18n_build.py"]
+  B --> T["js/i18n.js<br/>EN / AR / DE table"]
+  T --> L["js/lang.js<br/>rewrites data-i18n nodes,<br/>sets RTL, saves choice"]
+```
 
 ## Run it locally
 
