@@ -1,0 +1,27 @@
+name: Refresh project screenshots
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [project-updated]
+permissions:
+  contents: write
+concurrency:
+  group: project-shots
+  cancel-in-progress: false
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Re-shoot changed landing pages
+        run: bash scripts/refresh-shots.sh
+      - name: Commit new screenshots
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "portfolio-bot@users.noreply.github.com"
+          git add assets/projects
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "Auto: refresh project landing screenshots"
+          git push

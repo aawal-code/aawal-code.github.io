@@ -12,18 +12,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=6" />
-  <noscript><style>.agent{display:none !important}html.agent-on body{overflow:auto !important}.reveal{opacity:1 !important;transform:none !important}.marquee-track{animation:none !important}</style></noscript>
-  <script>try{if(!sessionStorage.getItem("agentBuilt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("agent-on")}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css?v=7" />
+  <noscript><style>.agent-ui{display:none !important}html.agent-on{overflow:auto !important}.reveal{opacity:1 !important;transform:none !important}.marquee-track{animation:none !important}</style></noscript>
+  <script>try{if(location.search.indexOf("noagent")<0&&!sessionStorage.getItem("agentBuilt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("agent-on")}catch(e){}</script>
 </head>
 <body>
-  <div class="agent" id="agent" aria-hidden="true">
-    <div class="agent-win">
-      <div class="agent-bar mono"><i></i><i></i><i></i><span>agent@aawal ~ build</span><button type="button" id="agentSkip" data-hover>skip</button></div>
-      <pre class="agent-log mono" id="agentLog"></pre>
-      <div class="agent-prog"><b id="agentBar"></b></div>
-    </div>
-  </div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
@@ -157,9 +150,9 @@
     <!-- ============ WORK ============ -->
     <section class="section" id="work">
       <h2 class="section-title reveal"><span class="mono section-num">// 01</span><span data-i18n="work.title">Selected work</span></h2>
-      <div class="cyl reveal" id="cyl" role="group" aria-roledescription="carousel" aria-label="Selected work">
-        <div class="cyl-stage"><div class="cyl-ring" id="cylRing">
-        <a class="work-card cyl-face" href="https://digi-sail.com" target="_blank" rel="noopener" data-hover>
+      <div class="work-grid">
+
+        <a class="work-card reveal" href="https://digi-sail.com" target="_blank" rel="noopener" data-hover>
           <div class="work-top">
             <span class="work-tag mono" data-i18n="work.live">Live</span>
             <span class="work-arrow" aria-hidden="true">&#8599;</span>
@@ -172,7 +165,8 @@
             <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
           </ul>
         </a>
-        <div class="work-card cyl-face" data-hover>
+
+        <div class="work-card reveal" data-hover>
           <div class="work-top">
             <span class="work-tag mono">Full-Stack</span>
           </div>
@@ -184,7 +178,8 @@
             <li>React.js</li><li>TypeScript</li><li>PHP</li><li>OOP</li>
           </ul>
         </div>
-        <div class="work-card cyl-face" data-hover>
+
+        <div class="work-card reveal" data-hover>
           <div class="work-top">
             <span class="work-tag mono">Mobile</span>
           </div>
@@ -196,22 +191,7 @@
             <li>React Native</li><li>JavaScript</li><li>Mobile UX</li>
           </ul>
         </div>
-        <a class="work-card cyl-face cyl-proj" href="https://aawal-code.github.io/chanceclub/" target="_blank" rel="noopener" data-hover>
-          <img src="assets/projects/chanceclub-home.png" alt="" loading="lazy" />
-          <div class="work-top"><span class="work-tag mono">Project</span><span class="work-arrow" aria-hidden="true">&#8599;</span></div>
-          <h3>ChanceClub</h3>
-        </a>
-        <a class="work-card cyl-face cyl-proj" href="https://github.com/aawal-code/aawal-code.github.io" target="_blank" rel="noopener" data-hover>
-          <img src="assets/projects/portfolio-home.png" alt="" loading="lazy" />
-          <div class="work-top"><span class="work-tag mono">Project</span><span class="work-arrow" aria-hidden="true">&#8599;</span></div>
-          <h3>This portfolio</h3>
-        </a>
-        </div></div>
-        <div class="proj-ctrl cyl-ctrl">
-          <button class="proj-arrow" type="button" id="cylPrev" aria-label="Previous"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <p class="proj-count mono" aria-hidden="true">drag to spin</p>
-          <button class="proj-arrow" type="button" id="cylNext" aria-label="Next"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
+
       </div>
     </section>
 
@@ -222,13 +202,45 @@
         Products I design, build and ship outside work. Everything here is live or open on GitHub.
       </p>
 
-      <div class="proj-carousel reveal" role="group" aria-roledescription="carousel" data-i18n-aria="proj.title">
-        <div class="proj-rail" id="projRail" role="list" tabindex="0" aria-label="Projects">
-
-          <article class="proj-slide" role="listitem" aria-roledescription="slide">
-            <a class="proj-media" href="https://aawal-code.github.io/chanceclub/" target="_blank" rel="noopener" data-hover aria-label="Open ChanceClub">
-              <img src="assets/projects/chanceclub-home.png" alt="ChanceClub game catalogue: Wordle, Word Bomb, Imposter, Two Truths and a Lie, Trivia, Charades and more" loading="lazy" />
-            </a>
+      <div class="cyl reveal" id="cyl" role="group" aria-roledescription="carousel" data-i18n-aria="proj.title" aria-label="Projects">
+        <div class="cyl-stage"><div class="cyl-ring" id="cylRing">
+          <a class="cyl-face" href="https://aawal-code.github.io/zorp/" target="_blank" rel="noopener" data-hover aria-label="Open Zorp"><img src="assets/projects/zorp-home.png" alt="Zorp landing page: Learn to code by playing, with the 3D terminal logo" /><span class="pface-name mono">Zorp</span></a>
+          <a class="cyl-face" href="https://aawal-code.github.io/chanceclub/" target="_blank" rel="noopener" data-hover aria-label="Open ChanceClub"><img src="assets/projects/chanceclub-home.png" alt="ChanceClub landing page" /><span class="pface-name mono">ChanceClub</span></a>
+          <a class="cyl-face" href="https://aawal-code.github.io/" target="_blank" rel="noopener" data-hover aria-label="Open Portfolio"><img src="assets/projects/portfolio-home.png" alt="The portfolio home page" /><span class="pface-name mono">Portfolio</span></a>
+        </div></div>
+        <div class="proj-ctrl cyl-ctrl">
+          <button class="proj-arrow" type="button" id="cylPrev" aria-label="Previous project" data-i18n-aria="proj.prev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p class="proj-count mono" aria-hidden="true" id="cylCount">01 / 03</p>
+          <button class="proj-arrow" type="button" id="cylNext" aria-label="Next project" data-i18n-aria="proj.next"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="pdetail" id="pDetail" aria-live="polite">
+          <article class="proj-slide" role="listitem">
+            <div class="proj-body">
+              <div class="proj-top">
+                <span class="work-tag mono" data-i18n="work.live">Live</span>
+                <span class="proj-year mono">2026</span>
+              </div>
+              <h3>Zorp</h3>
+              <p data-i18n="proj.zorp.body">
+                A code-learning puzzle game that runs in the browser. You learn a concept in a short lesson, build it with guidance, then prove it alone in a solo challenge checked against random tests. Real JavaScript and Python run on the page, so there is nothing to install.
+              </p>
+              <ul class="proj-points">
+                <li data-i18n="proj.zorp.p1">Every concept is three steps: lesson, guided build, solo challenge with tests the answer cannot be pasted past.</li>
+                <li data-i18n="proj.zorp.p2">Accounts, XP, ranks, public profiles and leaderboards, with progress that follows you across devices.</li>
+                <li data-i18n="proj.zorp.p3">Terminal-style interface with a 3D animated logo, built to work on phones as well as desktops.</li>
+                <li data-i18n="proj.zorp.p4">Built end to end: front end, Node API, Postgres database and deploy, all on free tiers.</li>
+              </ul>
+              <ul class="work-tech mono">
+                <li>JavaScript</li><li>Node.js</li><li>Postgres</li><li>WebGL</li><li>Python (in-browser)</li>
+              </ul>
+              <div class="proj-links">
+                <a class="btn btn-primary" href="https://aawal-code.github.io/zorp/" target="_blank" rel="noopener" data-hover data-i18n="proj.zorp.play">Play Zorp</a>
+                <a class="proj-repo mono" href="https://github.com/aawal-code/zorp" target="_blank" rel="noopener" data-hover data-i18n="proj.source">source <span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="proj-slide" role="listitem">
             <div class="proj-body">
               <div class="proj-top">
                 <span class="work-tag mono" data-i18n="work.live">Live</span>
@@ -253,11 +265,7 @@
               </div>
             </div>
           </article>
-
-          <article class="proj-slide" role="listitem" aria-roledescription="slide">
-            <a class="proj-media" href="https://aawal-code.github.io/" target="_blank" rel="noopener" data-hover aria-label="Open the portfolio">
-              <img src="assets/projects/portfolio-home.png" alt="The portfolio home page: his name in large type, the typed role line and the availability pill on a dark green background" loading="lazy" />
-            </a>
+          <article class="proj-slide" role="listitem">
             <div class="proj-body">
               <div class="proj-top">
                 <span class="work-tag mono" data-i18n="proj.thisSite">This site</span>
@@ -280,13 +288,6 @@
               </div>
             </div>
           </article>
-
-        </div>
-        <div class="proj-ctrl">
-          <button class="proj-arrow" type="button" data-proj-dir="prev" aria-label="Previous project" data-i18n-aria="proj.prev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <p class="proj-count mono" aria-hidden="true"><span id="projIdx">01</span><span class="proj-count-sep">/</span><span id="projTotal">02</span></p>
-          <button class="proj-arrow" type="button" data-proj-dir="next" aria-label="Next project" data-i18n-aria="proj.next"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
     </section>
 
@@ -415,9 +416,8 @@
 
   <script src="js/i18n.js?v=5"></script>
   <script src="js/main.js?v=5"></script>
-  <script src="js/carousel.js?v=5"></script>
   <script src="js/lang.js?v=5"></script>
-  <script src="js/cylinder.js?v=2"></script>
-  <script src="js/agent.js?v=1"></script>
+  <script src="js/cylinder.js?v=3"></script>
+  <script src="js/agent.js?v=2"></script>
 </body>
 </html>
