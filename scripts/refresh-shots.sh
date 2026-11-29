@@ -21,7 +21,7 @@ while IFS='|' read -r name url; do
   old=$(jq -r --arg n "$name" '.[$n] // ""' "$STATE")
   if [ "$sum" = "$old" ]; then echo "$name: unchanged"; continue; fi
   out="assets/projects/$name-home.png"; tmpf="assets/projects/.$name-new.png"
-  "$CHROME" --headless=new --no-sandbox --hide-scrollbars --window-size=1440,810 --virtual-time-budget=9000 --screenshot="$tmpf" "$url" >/dev/null 2>&1
+  "$CHROME" --headless=new --no-sandbox --hide-scrollbars --window-size=1440,810 --virtual-time-budget=9000 --screenshot="$tmpf" "${url}?shot" >/dev/null 2>&1
   if [ -s "$tmpf" ]; then mv "$tmpf" "$out"; jq --arg n "$name" --arg s "$sum" '.[$n]=$s' "$STATE" > "$STATE.tmp" && mv "$STATE.tmp" "$STATE"; echo "$name: screenshot updated"; changed=1
   else rm -f "$tmpf"; echo "$name: screenshot failed, kept the old one"; fi
 done <<< "$PROJECTS"
