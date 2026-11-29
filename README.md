@@ -51,22 +51,7 @@ The portfolio of Abdulaziz Awal, and this repo is the site itself. One hand-code
 
 `scripts/refresh-shots.sh` fetches each project's live landing page and hashes its HTML plus every local JS and CSS file it loads. If the hash differs from the one in `assets/projects/shots.json`, it takes a fresh 1440x810 headless Chrome screenshot, replaces `assets/projects/<name>-home.png` and records the new hash. The `project-shots` workflow runs it every 30 minutes (and on `workflow_dispatch` or a `project-updated` dispatch) and commits only when something changed. So when a project's landing page changes, its card here updates by itself.
 
-```mermaid
-flowchart LR
-  P["Zorp / ChanceClub<br/>landing pages (live)"] -->|"every 30 min"| A["project-shots workflow"]
-  A --> H{"hash of HTML + local JS/CSS<br/>differs from shots.json?"}
-  H -- "no" --> N["nothing to commit"]
-  H -- "yes" --> C["headless Chrome<br/>1440x810 screenshot"]
-  C --> G["commit assets/projects/*.png"]
-  G --> S["Projects cylinder shows the new shot"]
-```
-
-```mermaid
-flowchart LR
-  E["index.html<br/>English source of truth"] --> B["build/i18n_build.py"]
-  B --> T["js/i18n.js<br/>EN / AR / DE table"]
-  T --> L["js/lang.js<br/>rewrites data-i18n nodes,<br/>sets RTL, saves choice"]
-```
+<p align="center"><img src="assets/architecture.png" alt="Automation and i18n pipelines" width="100%"></p>
 
 ## Run it locally
 
